@@ -13,8 +13,8 @@ const addTodo = (e) => {
     isCompleted: false,
   };
   todos.push(todo);
-  displayTodo(todos);
   storeTodo(todos);
+  displayTodo(todos);
 };
 // display todo
 
@@ -52,26 +52,30 @@ const displayTodo = (todos) => {
         todosEl.appendChild(todoEl);
       });
 };
-displayTodo();
 
 // edit todo
 const editTodo = (todo, el) => {
+  const storedTodos = loadTodos();
   const edit = prompt("Edit the todo", todo.title);
-  const todos = loadTodos();
-  const updateTodo = todos.find((td) => td.id === todo.id);
-
+  if (!edit) return;
+  const updateTodo = storedTodos.find((td) => td.id === todo.id);
   if (updateTodo) {
     updateTodo.title = edit;
     storeTodo(todos);
-    displayTodo(todos);
+    displayTodo(storedTodos);
+    todos = storedTodos;
   }
 };
 
 // delete todo
 const deleteTodo = (todo, el) => {
-  const todos = loadTodos();
-  const deleteTodo = todos.filter((td) => td.id !== todo.id);
-  storeTodo(deleteTodo);
+  const storedTodos = loadTodos();
+  const remainTodos = storedTodos.filter((td) => td.id !== todo.id);
+  todos = remainTodos;
+  console.log("remain todos", remainTodos);
+  console.log("current todos", todos);
+  storeTodo(remainTodos);
+  displayTodo(remainTodos);
   el.remove();
 };
 
