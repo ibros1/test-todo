@@ -28,9 +28,9 @@ const displayTodo = (todos) => {
         todoEl.classList.add("todo");
         todoEl.innerHTML = `
                  <div class="todoInfo">
-              <input class="completed" type="checkbox" name="" id="" defaultChecked={${todo.isCompleted}} />
+              <input class="completed" type="checkbox" name="" id="" ${todo.isCompleted ? "checked" : ""} />
 
-              <li>${todo.title}</li>
+              <li style="${todo.isCompleted ? "text-decoration: line-through" : ""}">${todo.title}</li>
             </div>
             <div class="btns">
               <button class="editBtn">Edit</button>
@@ -81,13 +81,15 @@ const deleteTodo = (todo, el) => {
 
 // toggle completed
 const completedTodo = (todo, el) => {
-  const todos = loadTodos();
-  const findTodo = todos.find((td) => td.id === todo.id);
+  const getTodos = loadTodos();
+  const findTodo = getTodos.find((td) => td.id === todo.id);
 
   if (findTodo) {
     findTodo.isCompleted = !findTodo.isCompleted;
-    storeTodo(todos);
-    console.log(todos);
+    storeTodo(getTodos);
+    displayTodo(getTodos);
+    todos = getTodos;
+    console.log("completed", todos);
   }
 };
 
