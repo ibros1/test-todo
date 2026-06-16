@@ -1,0 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  padding: 20px 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: 40%;
+  margin: 0 auto;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 20px 30px;
+}
+
+form {
+  padding: 20px 0;
+}
+
+.title {
+  display: grid;
+  gap: 5px;
+}
+.title > input {
+  padding: 8px 4px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+}
+
+form > button {
+  background-color: #16132c;
+  color: white;
+  font-weight: 500;
+  border: none;
+  padding: 6px 12px;
+
+  margin: 0.8rem 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.list {
+  padding: 10px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  list-style: none;
+}
+
+.todo {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.todos {
+  padding: 12px 0;
+}
+
+.todoInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.editBtn {
+  background-color: blue;
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.deleteBtn {
+  background-color: red;
+  border: none;
+  padding: 6px 12px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 981px) {
+  .container {
+    width: 60%;
+  }
+}
+@media (max-width: 786px) {
+  .container {
+    width: 80%;
+  }
+}
+@media (max-width: 486px) {
+  .container {
+    width: 100%;
+    margin: 0 10px;
+  }
+}
